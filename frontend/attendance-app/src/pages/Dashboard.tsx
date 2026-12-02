@@ -8,8 +8,6 @@ import {
   CheckCircleIcon,
   ClockIcon,
   ChartBarIcon,
-  ArrowTrendingUpIcon,
-  AcademicCapIcon,
   CalendarIcon,
 } from '@heroicons/react/24/outline';
 

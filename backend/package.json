@@ -1,7 +1,11 @@
 {
+  "name": "smart-attendance-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed:demo": "node seed.js --demo"
+  },
   "dependencies": {
-    "pocketbase": "^0.26.8",
-      "type": "module"
-
+    "pocketbase": "^0.26.8"
   }
 }

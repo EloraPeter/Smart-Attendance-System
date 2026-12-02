@@ -16,6 +16,7 @@ logs/
 # Environment variables
 # =====================
 .env
+.npm-cache/
 .env.*
 !.env.example
 
@@ -69,7 +70,6 @@ temp/
 uploads/
 
 # =====================
-# Portable scripts (optional keep)
+# Local Compose settings
 # =====================
-*.bat
-*.sh
+.env

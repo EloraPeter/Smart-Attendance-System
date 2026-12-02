@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { pb, Student } from '../lib/pocketbase';
 import { useAuth } from '../contexts/AuthContext';
 import toast from 'react-hot-toast';
@@ -25,9 +25,23 @@ const Students: React.FC = () => {
     fetchStudents();
   }, []);
 
+  const filterStudents = useCallback(() => {
+    if (!searchTerm.trim()) {
+      setFilteredStudents(students);
+    } else {
+      const term = searchTerm.toLowerCase();
+      const filtered = students.filter((s) =>
+        s.full_name.toLowerCase().includes(term) ||
+        s.matric_number.toLowerCase().includes(term) ||
+        s.department.toLowerCase().includes(term)
+      );
+      setFilteredStudents(filtered);
+    }
+  }, [searchTerm, students]);
+
   useEffect(() => {
     filterStudents();
-  }, [searchTerm, students]);
+  }, [filterStudents]);
 
   const fetchStudents = async () => {
     try {
@@ -43,21 +57,6 @@ const Students: React.FC = () => {
       toast.error('Failed to load students');
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  const filterStudents = () => {
-    if (!searchTerm.trim()) {
-      setFilteredStudents(students);
-    } else {
-      const term = searchTerm.toLowerCase();
-      const filtered = students.filter(
-        (s) =>
-          s.full_name.toLowerCase().includes(term) ||
-          s.matric_number.toLowerCase().includes(term) ||
-          s.department.toLowerCase().includes(term)
-      );
-      setFilteredStudents(filtered);
     }
   };
 
