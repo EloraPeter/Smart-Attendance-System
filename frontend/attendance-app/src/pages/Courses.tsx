@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { pb, Course, User } from '../lib/pocketbase';
 import { useAuth } from '../contexts/AuthContext';
 import toast from 'react-hot-toast';
@@ -30,14 +30,7 @@ const Courses: React.FC = () => {
     lecturer: '',
   });
 
-  useEffect(() => {
-    fetchCourses();
-    if (isAdmin) {
-      fetchLecturers();
-    }
-  }, []);
-
-  const fetchCourses = async () => {
+  const fetchCourses = useCallback(async () => {
     try {
       setIsLoading(true);
       let filter = '';
@@ -57,9 +50,9 @@ const Courses: React.FC = () => {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [isAdmin, user]);
 
-  const fetchLecturers = async () => {
+  const fetchLecturers = useCallback(async () => {
     try {
       const result = await pb.collection('users').getList(1, 100, {
         filter: 'role = "lecturer"',
@@ -69,7 +62,12 @@ const Courses: React.FC = () => {
     } catch (error) {
       console.error('Error fetching lecturers:', error);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    fetchCourses();
+    if (isAdmin) fetchLecturers();
+  }, [fetchCourses, fetchLecturers, isAdmin]);
 
   const fetchEnrollments = async (courseId: string) => {
     try {

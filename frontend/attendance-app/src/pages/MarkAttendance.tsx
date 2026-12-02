@@ -23,17 +23,6 @@ const MarkAttendance: React.FC = () => {
   const [existingAttendanceRecords, setExistingAttendanceRecords] = useState<any[]>([]);
   const [isEditing, setIsEditing] = useState(false);
 
-  useEffect(() => {
-    fetchCourses();
-  }, []);
-
-  // Reload when course or date changes
-  useEffect(() => {
-    if (selectedCourse) {
-      loadAttendanceData();
-    }
-  }, [selectedCourse, selectedDate]);
-
   const fetchCourses = useCallback(async () => {
     try {
       let filter = '';
@@ -52,7 +41,7 @@ const MarkAttendance: React.FC = () => {
     }
   }, [isAdmin, user]);
 
-  const loadAttendanceData = async () => {
+  const loadAttendanceData = useCallback(async () => {
     if (!selectedCourse) return;
     
     try {
@@ -99,7 +88,15 @@ const MarkAttendance: React.FC = () => {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [selectedCourse, selectedDate]);
+
+  useEffect(() => {
+    fetchCourses();
+  }, [fetchCourses]);
+
+  useEffect(() => {
+    if (selectedCourse) loadAttendanceData();
+  }, [selectedCourse, selectedDate, loadAttendanceData]);
 
   const handleStatusChange = (studentId: string, status: string) => {
     if (hasMarkedToday && !isEditing) {
