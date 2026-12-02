@@ -1,5 +1,4 @@
-#!/bin/bash
-echo "Stopping Attendance Management System..."
-pkill -f pocketbase
-pkill -f serve
-echo "System stopped."
+#!/usr/bin/env sh
+set -eu
+cd "$(dirname "$0")/.."
+exec ./stop-system.sh

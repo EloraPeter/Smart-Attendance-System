@@ -1,9 +1,22 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+jest.mock('./lib/pocketbase', () => ({
+  pb: {
+    authStore: {
+      isValid: false,
+      model: null,
+      onChange: () => () => {},
+      clear: jest.fn(),
+    },
+    collection: jest.fn(),
+  },
+}));
+
+test('shows the sign-in form to a signed-out visitor', async () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(await screen.findByRole('heading', { name: /attendance system/i })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /sign in/i })).toBeInTheDocument();
+  expect(screen.getByPlaceholderText('name@school.edu')).toBeInTheDocument();
 });

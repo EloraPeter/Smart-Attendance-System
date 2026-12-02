@@ -49,7 +49,7 @@ const Login: React.FC = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
-                placeholder="lecturer@demo.com"
+                placeholder="name@school.edu"
                 autoComplete="email"
               />
             </div>
@@ -88,13 +88,8 @@ const Login: React.FC = () => {
             </button>
           </form>
 
-          {/* Demo Credentials */}
-          <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-            <p className="text-xs font-semibold text-gray-600 mb-2">Demo Credentials:</p>
-            <div className="space-y-1 text-xs text-gray-500">
-              <p>📧 Lecturer: lecturer@demo.com / lecturer123</p>
-              <p>📧 Admin: admin@demo.com / admin123</p>
-            </div>
+          <div className="mt-6 rounded-lg bg-gray-50 p-4 text-sm text-gray-600">
+            Accounts are managed by your institution. Contact your attendance administrator if you need access.
           </div>
         </div>
       </div>
